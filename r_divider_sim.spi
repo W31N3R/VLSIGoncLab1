@@ -1,0 +1,21 @@
+*** SPICE deck for cell r_divider_sim{lay} from library lab_1
+*** Created on Fri Sep 19, 2025 11:46:13
+*** Last revised on Fri Sep 19, 2025 11:48:57
+*** Written on Fri Sep 19, 2025 11:49:33 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+
+*** SUBCIRCUIT lab_1__r_divider FROM CELL r_divider{lay}
+.SUBCKT lab_1__r_divider bot in out
+Rresnwell@0 net@0 in 10k
+Rresnwell@1 net@0 out 10k
+Rresnwell@2 bot out 10k
+.ENDS lab_1__r_divider
+
+*** TOP LEVEL CELL: r_divider_sim{lay}
+Xr_divide@0 gnd vin vout lab_1__r_divider
+
+* Spice Code nodes in cell cell 'r_divider_sim{lay}'
+vin vin 0 DC 1
+.op
+.END

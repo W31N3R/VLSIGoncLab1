@@ -1,0 +1,30 @@
+*** SPICE deck for cell 5Bit_DAC{lay} from library lab_1
+*** Created on Thu Sep 25, 2025 16:37:25
+*** Last revised on Thu Sep 25, 2025 17:28:02
+*** Written on Fri Sep 26, 2025 00:16:30 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+
+*** SUBCIRCUIT lab_1__r_divider FROM CELL r_divider{lay}
+.SUBCKT lab_1__r_divider bot in out
+Rresnwell@0 net@0 in 10k
+Rresnwell@1 net@0 out 10k
+Rresnwell@2 bot out 10k
+.ENDS lab_1__r_divider
+
+*** TOP LEVEL CELL: 5Bit_DAC{lay}
+Xr_divide@0 net@15 b2 net@9 lab_1__r_divider
+Xr_divide@1 net@21 b1 net@15 lab_1__r_divider
+Xr_divide@2 net@27 b0 net@21 lab_1__r_divider
+Xr_divide@3 net@9 b3 net@3 lab_1__r_divider
+Xr_divide@4 net@3 b4 vout lab_1__r_divider
+Rresnwell@0 net@27 gnd 10k
+
+* Spice Code nodes in cell cell '5Bit_DAC{lay}'
+v4 b4 0
+v3 b3 0
+v2 b2 0
+v1 b1 0
+vin b0 0 DC 5
+.op
+.END

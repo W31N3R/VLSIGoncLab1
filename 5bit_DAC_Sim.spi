@@ -1,0 +1,35 @@
+*** SPICE deck for cell 5bit_DAC_Sim{sch} from library lab_1
+*** Created on Thu Sep 25, 2025 16:03:57
+*** Last revised on Fri Sep 26, 2025 01:05:59
+*** Written on Fri Sep 26, 2025 01:06:36 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+
+*** SUBCIRCUIT lab_1__r_divider FROM CELL r_divider{sch}
+.SUBCKT lab_1__r_divider bot in out
+R_10k net@1 in 10k
+Rresnwell@1 out net@1 10k
+Rresnwell@2 out bot 10k
+.ENDS lab_1__r_divider
+
+*** SUBCIRCUIT lab_1__5Bit_DAC FROM CELL 5Bit_DAC{sch}
+.SUBCKT lab_1__5Bit_DAC b0 b1 b2 b3 b4 vout
+** GLOBAL gnd
+Rresnwell@0 net@17 gnd 10k
+Xr_divide@0 net@1 b3 net@0 lab_1__r_divider
+Xr_divide@1 net@2 b2 net@1 lab_1__r_divider
+Xr_divide@2 net@3 b1 net@2 lab_1__r_divider
+Xr_divide@3 net@17 b0 net@3 lab_1__r_divider
+Xr_divide@4 net@0 b4 vout lab_1__r_divider
+.ENDS lab_1__5Bit_DAC
+
+.global gnd
+
+*** TOP LEVEL CELL: 5bit_DAC_Sim{sch}
+Ccap@0 gnd vout 10p
+X_5Bit_DAC@0 gnd gnd gnd gnd vin vout lab_1__5Bit_DAC
+
+* Spice Code nodes in cell cell '5bit_DAC_Sim{sch}'
+vin vin 0 pulse(0v 5v 1u 1f 1f 3u 6u)
+.tran 0 2.4u 0 100p
+.END
